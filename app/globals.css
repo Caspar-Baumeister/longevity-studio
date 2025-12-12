@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #1a1208;
+  --background: #0f0a04;
   --foreground: #f5e6d3;
 }
 
@@ -21,7 +21,7 @@ html {
 }
 
 body {
-  background: linear-gradient(135deg, #1a1208 0%, #2a1f15 25%, #1f1810 50%, #2a1f15 75%, #1a1208 100%);
+  background: linear-gradient(135deg, #0f0a04 0%, #1a1208 20%, #140d06 40%, #1a1208 60%, #0f0a04 100%);
   background-attachment: fixed;
   background-size: 400% 400%;
   animation: gradientShift 20s ease infinite;
@@ -53,4 +53,123 @@ body {
 
 .animate-fade-in-up {
   animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Warm glow hover effect for interactive elements */
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.hover-glow {
+  position: relative;
+  transition: transform 400ms ease-out, background-color 450ms ease-out, box-shadow 500ms ease-out;
+}
+
+.hover-glow::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, rgba(217, 119, 6, 0.35) 0%, rgba(180, 83, 9, 0.2) 25%, rgba(146, 64, 14, 0.1) 50%, transparent 80%);
+  opacity: 0;
+  transition: opacity 450ms ease-out;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hover-glow:hover:not(:disabled)::before,
+.hover-glow:focus-visible:not(:disabled)::before {
+  opacity: 1;
+}
+
+.hover-glow:hover:not(:disabled),
+.hover-glow:focus-visible:not(:disabled) {
+  transform: translateY(-1px) scale(1.01);
+}
+
+.hover-glow:hover:not(:disabled) {
+  box-shadow: 
+    0 0 50px rgba(217, 119, 6, 0.4),
+    0 0 100px rgba(180, 83, 9, 0.25),
+    0 0 150px rgba(146, 64, 14, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hover-glow:focus-visible:not(:disabled) {
+  box-shadow: 
+    0 0 50px rgba(217, 119, 6, 0.4),
+    0 0 100px rgba(180, 83, 9, 0.25),
+    0 0 150px rgba(146, 64, 14, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 0 3px rgba(217, 119, 6, 0.5);
+  outline: none;
+}
+
+/* Card-specific glow (wider and more visible on background) */
+.card-hover-glow {
+  position: relative;
+  transition: transform 400ms ease-out, background-image 450ms ease-out, box-shadow 500ms ease-out, border-color 450ms ease-out;
+  overflow: visible;
+}
+
+.card-hover-glow::before {
+  content: '';
+  position: absolute;
+  inset: -24px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, rgba(217, 119, 6, 0.3) 0%, rgba(180, 83, 9, 0.18) 30%, rgba(146, 64, 14, 0.1) 55%, transparent 85%);
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.card-hover-glow:hover::before,
+.card-hover-glow:focus-visible::before {
+  opacity: 1;
+}
+
+.card-hover-glow:hover,
+.card-hover-glow:focus-visible {
+  transform: translateY(-2px) scale(1.005);
+}
+
+.card-hover-glow:hover {
+  /* Very subtle brightening - minimal change to maintain text contrast */
+  background-image: linear-gradient(to bottom right, rgba(68, 47, 25, 0.52), rgba(45, 31, 14, 0.28));
+  box-shadow: 
+    0 0 60px rgba(217, 119, 6, 0.35),
+    0 0 120px rgba(180, 83, 9, 0.2),
+    0 0 180px rgba(146, 64, 14, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.3);
+  border-color: rgba(217, 119, 6, 0.35);
+}
+
+.card-hover-glow:focus-visible {
+  /* Very subtle brightening - minimal change to maintain text contrast */
+  background-image: linear-gradient(to bottom right, rgba(68, 47, 25, 0.52), rgba(45, 31, 14, 0.28));
+  box-shadow: 
+    0 0 60px rgba(217, 119, 6, 0.35),
+    0 0 120px rgba(180, 83, 9, 0.2),
+    0 0 180px rgba(146, 64, 14, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.3),
+    0 0 0 3px rgba(217, 119, 6, 0.5);
+  border-color: rgba(217, 119, 6, 0.45);
+  outline: none;
+}
+
+/* Disable glow effects for disabled buttons */
+.hover-glow:disabled::before {
+  opacity: 0 !important;
+}
+
+.hover-glow:disabled:hover,
+.hover-glow:disabled:focus-visible {
+  transform: none;
+  box-shadow: none;
 }
