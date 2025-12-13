@@ -1,6 +1,7 @@
 'use client'
 
 import { getTranslations, type Locale } from '@/lib/i18n/translations'
+import Link from 'next/link'
 
 export function Footer ({ locale }: { locale: Locale }) {
   const t = getTranslations(locale)
@@ -43,37 +44,36 @@ export function Footer ({ locale }: { locale: Locale }) {
             </h4>
             <ul className='space-y-2 text-sm text-amber-200/70'>
               <li>
-                <button
-                  onClick={() => {
-                    const element = document.getElementById('vision')
-                    element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  }}
-                  className='hover:text-amber-100 transition-colors text-left'
+                <Link
+                  href={`/${locale}/`}
+                  className='hover:text-amber-100 transition-colors'
                 >
-                  {t.nav.vision}
-                </button>
+                  {t.nav.home}
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => {
-                    const element = document.getElementById('about')
-                    element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  }}
-                  className='hover:text-amber-100 transition-colors text-left'
+                <Link
+                  href={`/${locale}/about`}
+                  className='hover:text-amber-100 transition-colors'
                 >
                   {t.nav.about}
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => {
-                    const element = document.getElementById('join-us')
-                    element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  }}
-                  className='hover:text-amber-100 transition-colors text-left'
+                <Link
+                  href={`/${locale}/join`}
+                  className='hover:text-amber-100 transition-colors'
                 >
                   {t.nav.joinUs}
-                </button>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/business`}
+                  className='hover:text-amber-100 transition-colors'
+                >
+                  {t.nav.business}
+                </Link>
               </li>
             </ul>
           </div>

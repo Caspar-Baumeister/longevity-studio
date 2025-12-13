@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button'
 import { getTranslations, type Locale } from '@/lib/i18n/translations'
+import Link from 'next/link'
 
 function scrollToSection (id: string) {
   const element = document.getElementById(id)
@@ -44,13 +45,14 @@ export function Hero ({ locale }: { locale: Locale }) {
         </p>
 
         <div className='flex flex-col sm:flex-row gap-4 justify-center items-center'>
-          <Button
-            size='lg'
-            onClick={() => scrollToSection('join-us')}
-            className='w-full sm:w-auto'
-          >
-            {t.hero.ctaPrimary}
-          </Button>
+          <Link href={`/${locale}/join`}>
+            <Button
+              size='lg'
+              className='w-full sm:w-auto'
+            >
+              {t.hero.ctaPrimary}
+            </Button>
+          </Link>
           <Button
             variant='secondary'
             size='lg'

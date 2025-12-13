@@ -1,6 +1,8 @@
 import { getTranslations, type Locale } from '@/lib/i18n/translations'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { SectionWrapper } from './section-wrapper'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
 export function Vision ({ locale }: { locale: Locale }) {
   const t = getTranslations(locale)
@@ -28,9 +30,16 @@ export function Vision ({ locale }: { locale: Locale }) {
             </Card>
           ))}
         </div>
+
+        <div className='mt-12 text-center'>
+          <Link href={`/${locale}/about`}>
+            <Button variant='secondary' size='lg'>
+              {t.vision.readMore}
+            </Button>
+          </Link>
+        </div>
       </div>
     </section>
     </SectionWrapper>
   )
 }
-
